@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: juicelab_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: juicelab_db
+      POSTGRES_USER: juicelab
+      POSTGRES_PASSWORD: juicelab_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - juicelab_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U juicelab -d juicelab_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  juicelab_pgdata:
